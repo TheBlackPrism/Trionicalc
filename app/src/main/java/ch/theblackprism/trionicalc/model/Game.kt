@@ -3,6 +3,7 @@ package ch.theblackprism.trionicalc.model
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/** A player. [name] may be blank, in which case the UI shows a numbered default in the app's language. */
 @Serializable
 data class Player(val id: Int, val name: String)
 
@@ -27,14 +28,21 @@ sealed interface Move {
 data class TurnMove(
     override val round: Int,
     val playerId: Int,
-    /** The placed tile, or null if the player passed. */
-    val tile: Tile?,
-    val draws: Int,
+    /** Value of the placed tile (sum of its three numbers), or null if the player passed. */
+    val value: Int? = null,
+    /** Tiles drawn before placing. Always 0 for a pass, which costs a flat penalty. */
+    val draws: Int = 0,
     val bridge: Boolean = false,
     val hexagon: Hexagon = Hexagon.NONE,
+    /** True if this tile opened the round as a triple and earned the opening bonus. */
     val opening: Boolean = false,
     val points: Int,
+    /** The tile as saved by earlier versions; only set in old saves. */
+    val tile: Tile? = null,
 ) : Move {
+    /** Value of the placed tile, or null for a pass. */
+    val placed: Int? get() = value ?: tile?.sum
+
     override fun pointsFor(playerId: Int) = if (playerId == this.playerId) points else 0
 }
 
@@ -77,7 +85,7 @@ data class Game(
 
     /** True until the first tile of the current round has been placed. */
     val openingPending: Boolean
-        get() = moves.none { it is TurnMove && it.round == round && it.tile != null }
+        get() = moves.none { it is TurnMove && it.round == round && it.placed != null }
 
     /** All players sharing the highest score (more than one on a tie). */
     val leaders: List<Player>
@@ -86,36 +94,44 @@ data class Game(
             return players.filter { score(it.id) == best }
         }
 
-    fun previewPlacement(tile: Tile, draws: Int, bridge: Boolean, hexagon: Hexagon): Int =
-        Scoring.placement(rules, tile, draws, bridge, hexagon, opening = openingPending)
+    /**
+     * Points a tile worth [value] would score now. [triple] says the tile is a triple (x-x-x);
+     * it only matters for the opening tile, and 0 and 15 are always triples.
+     */
+    fun previewPlacement(value: Int, triple: Boolean, draws: Int, bridge: Boolean, hexagon: Hexagon): Int =
+        Scoring.placement(rules, value, draws, bridge, hexagon, openingTriple = opensWithTriple(value, triple))
 
-    fun place(tile: Tile, draws: Int, bridge: Boolean, hexagon: Hexagon): Game {
+    fun place(value: Int, triple: Boolean, draws: Int, bridge: Boolean, hexagon: Hexagon): Game {
         check(!finished)
-        val opening = openingPending
+        require(value in 0..MAX_TILE_VALUE) { "A tile is worth 0 to $MAX_TILE_VALUE points" }
+        require(!triple || canBeTriple(value)) { "No triple is worth $value points" }
+        val opening = opensWithTriple(value, triple)
         val move = TurnMove(
             round = round,
             playerId = currentPlayer.id,
-            tile = tile,
+            value = value,
             draws = draws,
             bridge = bridge,
             hexagon = hexagon,
-            opening = opening && tile.isTriple,
-            points = Scoring.placement(rules, tile, draws, bridge, hexagon, opening),
+            opening = opening,
+            points = Scoring.placement(rules, value, draws, bridge, hexagon, opening),
         )
         return copy(moves = moves + move).advance()
     }
 
-    fun pass(draws: Int): Game {
+    /** The current player passes. Passing costs a flat penalty, however many tiles were drawn. */
+    fun pass(): Game {
         check(!finished)
         val move = TurnMove(
             round = round,
             playerId = currentPlayer.id,
-            tile = null,
-            draws = draws,
-            points = Scoring.pass(rules, draws),
+            points = Scoring.pass(rules),
         )
         return copy(moves = moves + move).advance()
     }
+
+    private fun opensWithTriple(value: Int, triple: Boolean) =
+        openingPending && (triple || isCertainTriple(value))
 
     fun endRound(wentOutId: Int?, remaining: Map<Int, Int>): Game {
         check(!finished)
@@ -144,7 +160,7 @@ data class Game(
 
     companion object {
         fun create(names: List<String>, mode: GameMode, target: Int, rules: Rules): Game = Game(
-            players = names.mapIndexed { i, name -> Player(i, name.trim().ifEmpty { "Player ${i + 1}" }) },
+            players = names.mapIndexed { i, name -> Player(i, name.trim()) },
             mode = mode,
             target = target,
             rules = rules,

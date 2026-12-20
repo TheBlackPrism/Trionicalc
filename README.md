@@ -7,15 +7,17 @@ placed, and Trionicalc tracks the score for 2–6 players across rounds.
 
 - **Two game modes:** a single round, or play to a target score (default 400). In target mode the
   game ends after the round in which someone reaches the target.
-- **Turn entry:** pick the tile's three numbers, how many tiles were drawn, and any bridge or
-  (double/triple) hexagon bonus. The points are previewed before you confirm.
-- **Opening bonus** is applied automatically when the first tile of a round is a triple.
+- **Turn entry:** tap the tile's value (0–15, the sum of its three numbers), how many tiles were
+  drawn, and any bridge or (double/triple) hexagon bonus. The points are previewed before you confirm.
+- **Opening bonus:** for the first tile of a round, mark it as a triple to get the bonus
+  (0 and 15 can only be 0-0-0 and 5-5-5, so those are detected automatically).
 - **End of round:** choose who went out (or mark the round as blocked), enter the points left in
   each hand, and the bonuses are worked out for you.
 - **Undo** for every action, plus a full move history.
 - Tap a player in the scoreboard to make it their turn (e.g. whoever holds the highest triple).
 - Games are saved automatically and survive closing the app.
 - Every point value can be changed for house rules.
+- **English and German.** Follows the phone's language, or pick one under *Settings*.
 
 ## Scoring (defaults)
 
@@ -27,7 +29,7 @@ placed, and Trionicalc tracks the score for 2–6 players across rounds.
 | Bridge | +40 |
 | Hexagon / double / triple hexagon | +50 / +60 / +70 |
 | Each tile drawn from the pool | −5 |
-| Passing (cannot play) | −10, on top of the draw penalties |
+| Passing (cannot play) | −25 (tiles drawn before passing don't count) |
 | Going out | +25 plus the sum of all tiles left in opponents' hands |
 | Blocked round | the player with the lowest hand gets the other hands' total minus their own |
 

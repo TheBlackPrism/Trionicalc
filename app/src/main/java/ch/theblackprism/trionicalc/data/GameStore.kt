@@ -16,12 +16,26 @@ data class Setup(
     val rules: Rules = Rules(),
 )
 
+/** Language the app is shown in. [tag] is null for the phone's own language. */
+@Serializable
+enum class AppLanguage(val tag: String?) {
+    SYSTEM(null),
+    ENGLISH("en"),
+    GERMAN("de"),
+}
+
+@Serializable
+data class Settings(
+    val language: AppLanguage = AppLanguage.SYSTEM,
+)
+
 @Serializable
 data class AppState(
     val game: Game? = null,
     /** Earlier snapshots of [game], newest last, for undo. */
     val undo: List<Game> = emptyList(),
     val lastSetup: Setup = Setup(),
+    val settings: Settings = Settings(),
 )
 
 class GameStore(private val file: File) {

@@ -3,12 +3,12 @@ package ch.theblackprism.trionicalc
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import ch.theblackprism.trionicalc.data.AppLanguage
 import ch.theblackprism.trionicalc.data.AppState
 import ch.theblackprism.trionicalc.data.GameStore
 import ch.theblackprism.trionicalc.data.Setup
 import ch.theblackprism.trionicalc.model.Game
 import ch.theblackprism.trionicalc.model.Hexagon
-import ch.theblackprism.trionicalc.model.Tile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -46,8 +46,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     fun startGame(setup: Setup) {
         _state.update {
-            AppState(
+            it.copy(
                 game = Game.create(setup.names, setup.mode, setup.target, setup.rules),
+                undo = emptyList(),
                 lastSetup = setup,
             )
         }
@@ -61,14 +62,19 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         persist()
     }
 
-    fun place(tile: Tile, draws: Int, bridge: Boolean, hexagon: Hexagon) =
-        play { it.place(tile, draws, bridge, hexagon) }
+    fun place(value: Int, triple: Boolean, draws: Int, bridge: Boolean, hexagon: Hexagon) =
+        play { it.place(value, triple, draws, bridge, hexagon) }
 
-    fun pass(draws: Int) = play { it.pass(draws) }
+    fun pass() = play { it.pass() }
 
     fun endRound(wentOutId: Int?, remaining: Map<Int, Int>) = play { it.endRound(wentOutId, remaining) }
 
     fun selectPlayer(index: Int) = play { it.withCurrent(index) }
+
+    fun setLanguage(language: AppLanguage) {
+        _state.update { it.copy(settings = it.settings.copy(language = language)) }
+        persist()
+    }
 
     fun undo() {
         _state.update { s ->
