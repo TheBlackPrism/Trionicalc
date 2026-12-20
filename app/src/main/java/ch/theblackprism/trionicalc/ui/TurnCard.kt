@@ -117,7 +117,7 @@ private fun TurnInputs(
     val picked = value
     // Whether the tile is a triple only matters for the opening bonus.
     val askTriple = game.openingPending && picked != null && canBeTriple(picked)
-    val isTriple = askTriple && picked != null && (triple || isCertainTriple(picked))
+    val isTriple = askTriple && (triple || isCertainTriple(picked))
 
     Column(
         Modifier.padding(16.dp).animateContentSize(),
