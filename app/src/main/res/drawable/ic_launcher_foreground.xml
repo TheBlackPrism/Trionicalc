@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A Triominos tile: a triangle with a pip in each corner. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F4EBD9"
+        android:strokeColor="#F4EBD9"
+        android:strokeWidth="6"
+        android:strokeLineJoin="round"
+        android:pathData="M54,30 L78,72 L30,72 Z" />
+    <path android:fillColor="#1F5C4A" android:pathData="M54,44 m-4.5,0 a4.5,4.5 0,1 1,9 0 a4.5,4.5 0,1 1,-9 0" />
+    <path android:fillColor="#C8553D" android:pathData="M42,65 m-4.5,0 a4.5,4.5 0,1 1,9 0 a4.5,4.5 0,1 1,-9 0" />
+    <path android:fillColor="#E0A526" android:pathData="M66,65 m-4.5,0 a4.5,4.5 0,1 1,9 0 a4.5,4.5 0,1 1,-9 0" />
+</vector>
