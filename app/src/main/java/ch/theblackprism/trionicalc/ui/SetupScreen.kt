@@ -101,7 +101,7 @@ fun SetupScreen(initial: Setup, onStart: (Setup) -> Unit, onOpenSettings: () -> 
             Text(stringResource(R.string.players), style = MaterialTheme.typography.titleMedium)
             Column(Modifier.animateContentSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 names.forEachIndexed { i, name ->
-                    val appear = remember { MutableTransitionState(i < initialCount) }.apply { targetState = true }
+                    val appear = remember { MutableTransitionState(i < initialCount).apply { targetState = true } }
                     AnimatedVisibility(visibleState = appear, enter = expandVertically() + fadeIn()) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             OutlinedTextField(
