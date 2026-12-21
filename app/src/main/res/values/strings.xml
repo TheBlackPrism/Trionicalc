@@ -1,4 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Trionicalc</string>
+    <string name="app_name" translatable="false">Trionicalc</string>
+    <!-- Language names are always shown in their own language. -->
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_german" translatable="false">Deutsch</string>
+
+    <string name="new_game">New game</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="more">More</string>
+    <string name="fewer">Fewer</string>
+    <string name="undo">Undo</string>
+    <string name="players">Players</string>
+    <string name="player_n">Player %1$d</string>
+    <string name="add_player">Add player</string>
+    <string name="remove_player">Remove player</string>
+    <string name="game_section">Game</string>
+    <string name="mode_single_round">One round</string>
+    <string name="mode_target">Target points</string>
+    <string name="play_until">Play until</string>
+    <string name="points_unit">points</string>
+    <string name="scoring_rules">Scoring rules</string>
+    <string name="rule_opening_triple">Opening with a triple</string>
+    <string name="rule_opening_zero">Opening with 0-0-0</string>
+    <string name="rule_bridge">Bridge</string>
+    <string name="rule_hexagon">Hexagon</string>
+    <string name="rule_double_hexagon">Double hexagon</string>
+    <string name="rule_triple_hexagon">Triple hexagon</string>
+    <string name="rule_draw_penalty">Penalty per drawn tile</string>
+    <string name="rule_max_draws">Max tiles drawn per turn</string>
+    <string name="rule_pass_penalty">Penalty for passing</string>
+    <string name="rule_going_out">Bonus for placing the last tile</string>
+    <string name="reset_rules">Reset to classic rules</string>
+    <string name="start_game">Start game</string>
+    <string name="game_over">Game over</string>
+    <string name="round_n">Round %1$d</string>
+    <string name="playing_to">Playing to %1$d</string>
+    <string name="confirm_new_game_title">Start a new game?</string>
+    <string name="confirm_new_game_finished">Go back to the setup screen.</string>
+    <string name="confirm_new_game_running">The current game will be discarded.</string>
+    <string name="winner">%1$s wins!</string>
+    <string name="tie">Tie: %1$s</string>
+    <string name="points_total">%1$d points</string>
+    <string name="rematch">Rematch</string>
+    <string name="tap_player_hint">Tap a player to make it their turn</string>
+    <string name="history">History</string>
+    <string name="history_placed">placed %1$d</string>
+    <string name="history_passed">passed</string>
+    <string name="history_drew">drew %1$d</string>
+    <string name="history_opening">opening triple</string>
+    <string name="history_bridge">bridge</string>
+    <string name="history_hexagon">hexagon</string>
+    <string name="history_double_hexagon">double hexagon</string>
+    <string name="history_triple_hexagon">triple hexagon</string>
+    <string name="round_ended_out">Round %1$d ended: %2$s went out</string>
+    <string name="round_ended_blocked">Round %1$d ended: blocked</string>
+    <string name="turn_of">%1$s’s turn</string>
+    <string name="opening_hint">First tile of the round: a triple scores an opening bonus</string>
+    <string name="tile_value">Tile value</string>
+    <string name="tile_value_hint">Sum of its three numbers</string>
+    <string name="triple_chip">Triple %1$s</string>
+    <string name="tiles_drawn">Tiles drawn</string>
+    <string name="draw_penalty_each">−%1$d each</string>
+    <string name="bonus">Bonus</string>
+    <string name="bridge">Bridge</string>
+    <string name="hexagon">Hexagon</string>
+    <string name="double_hexagon">Double hex</string>
+    <string name="triple_hexagon">Triple hex</string>
+    <string name="pick_value">Pick the tile’s value</string>
+    <string name="place_value">Place %1$d</string>
+    <string name="pass">Pass</string>
+    <string name="end_round">End round</string>
+    <string name="end_round_n">End round %1$d</string>
+    <string name="who_went_out">Who placed their last tile?</string>
+    <string name="nobody_blocked">Nobody (round blocked)</string>
+    <string name="points_in_hand">Points left in hand</string>
+    <string name="points_in_hand_hint">Sum of all numbers on each player’s remaining tiles</string>
+    <string name="result">Result</string>
+    <string name="no_points">No points awarded</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
 </resources>
